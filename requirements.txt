@@ -4,3 +4,4 @@ PyMuPDF
 scikit-learn
 numpy
 scipy
+gunicorn
