@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if mode == 'register' %}Register{% else %}Login{% endif %} | InternMatch AI
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-heading">
+            <div class="feature-icon">✦</div>
+            <h1>
+                {% if mode == 'register' %}
+                    Create Your Account
+                {% else %}
+                    Welcome Back
+                {% endif %}
+            </h1>
+            <p>
+                {% if mode == 'register' %}
+                    Join InternMatch AI and discover opportunities.
+                {% else %}
+                    Login to access your internship recommendations.
+                {% endif %}
+            </p>
+        </div>
+
+        <form method="POST">
+
+            {% if mode == 'register' %}
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            {% endif %}
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" minlength="6" required>
+
+            <button type="submit" class="btn btn-primary full-width">
+                {% if mode == 'register' %}Create Account{% else %}Login{% endif %}
+            </button>
+        </form>
+
+        <div class="auth-switch">
+            {% if mode == 'register' %}
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login here</a>
+            {% else %}
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Register here</a>
+            {% endif %}
+        </div>
+
+        {% if mode == 'login' %}
+            <div class="demo-info">
+                <strong>Demo student account</strong>
+                <p>Email: shreya@demo.com</p>
+                <p>Password: demo123</p>
+                <hr>
+                <strong>Demo admin account</strong>
+                <p>Email: admin@demo.com</p>
+                <p>Password: admin123</p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
