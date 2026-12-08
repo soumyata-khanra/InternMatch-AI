@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Home | InternMatch AI{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">AI POWERED CAREER PLATFORM</span>
+        <h1>Find Your Perfect <span>Internship</span></h1>
+        <p>
+            Discover internship opportunities that match your skills,
+            interests and career goals with intelligent AI recommendations.
+        </p>
+
+        <div class="hero-actions">
+            {% if user %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Explore Internships</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="hero-icon">✦</div>
+        <h3>Smart Matching</h3>
+        <p>Find opportunities based on your skills and preferences.</p>
+        <div class="match-demo">
+            <div class="match-number">95%</div>
+            <div>
+                <strong>Skill Match</strong>
+                <small>Example recommendation</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="section-heading">
+        <span class="eyebrow">WHY INTERNMATCH AI?</span>
+        <h2>Your Career Journey Starts Here</h2>
+        <p>Everything you need to find and prepare for your next internship.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Recommendations</h3>
+            <p>Get internship suggestions based on your profile and skills.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Resume Analysis</h3>
+            <p>Upload your resume and automatically discover your skills.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Skill Gap Analysis</h3>
+            <p>Identify missing skills and understand how to improve.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h3>Career Opportunities</h3>
+            <p>Explore internships across multiple technology domains.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Ready to discover your next opportunity?</h2>
+    <p>Create your profile and let AI help you find the right internship.</p>
+    {% if user %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View Recommendations</a>
+    {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Create Free Account</a>
+    {% endif %}
+</section>
+
+{% endblock %}
