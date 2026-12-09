@@ -1,7 +1,0 @@
-Flask
-Werkzeug
-PyMuPDF
-scikit-learn
-numpy
-scipy
-gunicorn
