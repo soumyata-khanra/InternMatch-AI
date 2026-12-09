@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  .auth-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 44px 20px 80px;
+    min-height: calc(100vh - 76px);
+    background: radial-gradient(circle at 80% 15%, #eef5ff 0%, #f4f8fd 45%, #ffffff 100%);
+  }
+
+  .auth-card-modern {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #1d4ed8;
+    border-radius: 18px;
+    padding: 36px 34px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  }
+
+  .auth-top-badge {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .auth-header-center {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .auth-header-center h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .auth-header-center p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .auth-field {
+    margin-bottom: 16px;
+  }
+
+  .auth-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+
+  .auth-field input,
+  .auth-field select {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .auth-field input:focus,
+  .auth-field select:focus {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+  }
+
+  .auth-submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .auth-submit-btn:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+  }
+
+  .auth-footer-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .auth-footer-link a {
+    color: #1d4ed8;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .auth-footer-link a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="auth-page-wrapper">
+  <div class="auth-card-modern">
+    <div class="auth-top-badge" aria-hidden="true">🎓</div>
+
+    {% if mode == 'login' %}
+      <div class="auth-header-center">
+        <h1>Welcome Back</h1>
+        <p>Sign in to continue to your account.</p>
+      </div>
+
+      <form method="POST">
+        <div class="auth-field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Log In</button>
+      </form>
+
+      <div class="auth-footer-link">
+        Don't have an account? <a href="/register">Create Account</a>
+      </div>
+    {% else %}
+      <div class="auth-header-center">
+        <h1>Create Your Account</h1>
+        <p>Join InternMatch AI and discover opportunities.</p>
+      </div>
+
+      <form method="POST">
+        <div class="auth-field">
+          <label for="full_name">Full Name</label>
+          <input id="full_name" type="text" name="full_name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="role">Select Your Role</label>
+          <select id="role" name="role">
+            <option value="student" selected>Student</option>
+            <option value="recruiter">Recruiter</option>
+          </select>
+        </div>
+
+        <div class="auth-field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" placeholder="Create a password" required>
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Create Account</button>
+      </form>
+
+      <div class="auth-footer-link">
+        Already have an account? <a href="/login">Log In</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

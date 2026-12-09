@@ -1,0 +1,363 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Home Page Only Theme - Does not affect any other page */
+  .home-wrapper {
+    font-family: 'Inter', sans-serif;
+    color: #0f172a;
+    padding: 60px 0 100px;
+    background: radial-gradient(circle at 80% 20%, #eef5ff 0%, #f4f8fd 40%, #ffffff 100%);
+    min-height: calc(100vh - 76px);
+  }
+
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-size: clamp(42px, 4.5vw, 56px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title span {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #475569;
+    max-width: 540px;
+    margin-bottom: 35px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-get-started {
+    background: #1d4ed8;
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+  }
+
+  .btn-get-started:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+  }
+
+  .btn-explore {
+    background: #ffffff;
+    color: #1d4ed8;
+    border: 1px solid #cbd5e1;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-explore:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    transform: translateY(-2px);
+  }
+
+  /* Right Side Card Grid */
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hero-right-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #1d4ed8;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+  }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .card-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .icon-blue { background: #eff6ff; color: #1d4ed8; }
+  .icon-teal { background: #f0fdf4; color: #059669; }
+  .icon-amber { background: #fffbeb; color: #d97706; }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .match-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .match-score-text {
+    font-size: 34px;
+    font-weight: 800;
+    color: #1d4ed8;
+    line-height: 1;
+  }
+
+  .match-score-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .match-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 5px solid #e2e8f0;
+    border-top-color: #1d4ed8;
+    border-right-color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+  }
+
+  .card-desc-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .card-desc-text {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.4;
+  }
+
+  /* Learning Plan Card */
+  .learning-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0d9488;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+  }
+
+  .roadmap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .roadmap-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .checkmark {
+    color: #059669;
+    font-weight: bold;
+  }
+
+  /* Recruiter Card */
+  .recruiter-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #d97706;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+  }
+
+  @media (max-width: 992px) {
+    .home-hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 40px;
+    }
+    .hero-left {
+      align-items: center;
+    }
+    .hero-cta-group {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-right-split {
+      grid-template-columns: 1fr;
+    }
+    .home-hero {
+      padding: 0 15px;
+    }
+  }
+</style>
+
+<div class="home-wrapper">
+  <div class="home-hero">
+    
+    <!-- Hero Left -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        ⚡ SMART INTERNSHIP MATCHING PLATFORM
+      </div>
+      <h1 class="hero-title">
+        Find Your Perfect
+        <span>Internship</span>
+      </h1>
+      <p class="hero-subtitle">
+        Discover internship opportunities that match your skills, interests, and career goals with intelligent AI recommendations and step-by-step learning roadmaps.
+      </p>
+      
+      <div class="hero-cta-group">
+        {% if session.get("user") or session.get("user_id") %}
+          <a href="/internships" class="btn-get-started">
+            🚀 Explore Internships
+          </a>
+        {% else %}
+          <a href="/register" class="btn-get-started">
+            🚀 Get Started
+          </a>
+          <a href="/login" class="btn-explore">
+            Sign In
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Hero Right -->
+    <div class="hero-right">
+      <div class="hero-right-split">
+        <!-- Card 1: Student Dashboard -->
+        <div class="dashboard-card">
+          <div class="card-header-row">
+            <div class="card-icon-box icon-blue">🎓</div>
+            <div class="card-title">Student Dashboard</div>
+          </div>
+          <div class="match-display">
+            <div>
+              <div class="match-score-text">95%</div>
+              <div class="match-score-label">Skill Match</div>
+            </div>
+            <div class="match-ring"></div>
+          </div>
+          <div class="card-desc-title">Smart Matching</div>
+          <p class="card-desc-text">Tailored opportunities based on your exact skills and preferences.</p>
+        </div>
+
+        <!-- Card 2: Step-by-Step Learning Plan -->
+        <div class="learning-card">
+          <div class="card-header-row">
+            <div class="card-icon-box icon-teal">🎯</div>
+            <div class="card-title">Step-by-Step Learning Plan</div>
+          </div>
+          <div class="roadmap-list">
+            <div class="roadmap-item">
+              <span class="checkmark">✓</span> Python Mastery
+            </div>
+            <div class="roadmap-item">
+              <span class="checkmark">✓</span> SQL Database Skills
+            </div>
+            <div class="roadmap-item">
+              <span class="checkmark">✓</span> Git Version Control
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Recruiter Match -->
+      <div class="recruiter-card">
+        <div class="card-header-row">
+          <div class="card-icon-box icon-amber">🏢</div>
+          <div class="card-title">Recruiter Match</div>
+        </div>
+        <div class="card-desc-title">Top Employers</div>
+        <p class="card-desc-text">Connect directly with verified recruiters looking for your skill profile.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

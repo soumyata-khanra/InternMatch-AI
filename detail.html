@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Internship Details | InternMatch AI{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+
+<section class="page-heading">
+    <span class="eyebrow">INTERNSHIP OPPORTUNITY</span>
+    <h1>{{ it.title }}</h1>
+    <p>{{ it.company }}</p>
+</section>
+
+<div class="content-card">
+    <div class="card-top">
+        <span class="tag">{{ it.domain }}</span>
+        <span class="match-score">{{ a.match_percent|default(0) }}% Match</span>
+    </div>
+
+    <h2>Internship Overview</h2>
+
+    <div class="detail-grid">
+        <div><strong>Company</strong><p>{{ it.company }}</p></div>
+        <div><strong>Location</strong><p>{{ it.location }}</p></div>
+        <div><strong>Work Mode</strong><p>{{ it.mode }}</p></div>
+        <div><strong>Duration</strong><p>{{ it.duration_months }} months</p></div>
+        <div><strong>Stipend</strong><p>₹{{ it.stipend }}</p></div>
+        <div><strong>Minimum Academic Year</strong><p>{{ it.min_year }}</p></div>
+    </div>
+
+    <h3>Description</h3>
+    <p class="description-text">{{ it.description or 'No description provided.' }}</p>
+
+    <h3>Required Skills</h3>
+    <div class="skill-list">
+        {% for skill in it.required_skills %}
+            <span class="skill-tag">{{ skill }}</span>
+        {% endfor %}
+    </div>
+    <h3>Matched Skills</h3>
+            <div class="skill-list">
+                {% if a.matched %}
+                    {% for skill in a.matched %}
+                        <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p class="description-text">No exact skill matches yet.</p>
+                {% endif %}
+            </div>
+
+            <h3>Missing Skills (Skills to Improve)</h3>
+            <div class="skill-list">
+                {% if a.missing %}
+                    {% for skill in a.missing %}
+                        <span class="skill-tag">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p class="description-text">You already cover all required skills for this internship!</p>
+                {% endif %}
+            </div>
+
+            {% if a.learning_plan %}
+            <h3>Step-by-Step Learning Plan</h3>
+            <div class="learning-plan">
+                {% for item in a.learning_plan %}
+                    <div class="plan-item">
+                        <strong>{{ item.skill }}</strong>
+                        <ol>
+                            {% for step in item.steps %}
+                                <li>{{ step }}</li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+    <div class="action-row">
+        <form method="POST" action="{{ url_for('feedback', iid=it.id, action='saved') }}">
+            <input type="hidden" name="next" value="{{ url_for('detail', iid=it.id) }}">
+            <button class="btn btn-primary" type="submit">♡ Save Internship</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('feedback', iid=it.id, action='applied') }}">
+            <input type="hidden" name="next" value="{{ url_for('detail', iid=it.id) }}">
+            <button class="btn btn-secondary" type="submit">Mark as Applied</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('feedback', iid=it.id, action='not_interested') }}">
+            <input type="hidden" name="next" value="{{ url_for('detail', iid=it.id) }}">
+            <button class="btn btn-outline" type="submit">Not Interested</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

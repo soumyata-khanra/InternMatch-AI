@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | InternMatch AI{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">YOUR PERSONAL DASHBOARD</span>
+    <h1>Hello, {{ user.name }}! 👋</h1>
+    <p>Here are the internship opportunities matched to your profile.</p>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span>Recommended Internships</span>
+        <strong>{{ results|length }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Saved / Applied</span>
+        <strong>{{ saved }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Your Skills</span>
+        <strong>{{ prof.skills|length }}</strong>
+    </div>
+</div>
+
+{% if improved %}
+<div class="flash success">
+    Great! Your top match improved from {{ improved[0] }}% to {{ improved[1] }}%.
+</div>
+{% endif %}
+
+<div class="content-card">
+    <h2>Filter Internship Recommendations</h2>
+
+    <form method="GET" class="filter-grid">
+
+        <div>
+            <label>Domain</label>
+            <select name="domain">
+                <option value="">All Domains</option>
+                {% for d in domains %}
+                    <option value="{{ d }}" {% if filters.domain == d %}selected{% endif %}>
+                        {{ d }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Work Mode</label>
+            <select name="mode">
+                <option value="">Any Mode</option>
+                {% for m in ['Remote', 'On-site', 'Hybrid'] %}
+                    <option value="{{ m }}" {% if filters.mode == m %}selected{% endif %}>
+                        {{ m }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Maximum Duration (months)</label>
+            <input type="number" name="max_duration" min="0" value="{{ filters.max_duration }}">
+        </div>
+
+        <div>
+            <label>Minimum Stipend (₹)</label>
+            <input type="number" name="min_stipend" min="0" value="{{ filters.min_stipend }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Apply Filters</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Clear Filters</a>
+    </form>
+</div>
+
+<div class="section-heading left-heading">
+    <h2>Your Recommended Internships</h2>
+    <p>Opportunities ranked according to your profile.</p>
+</div>
+
+{% if results %}
+
+<div class="internship-grid">
+    {% for it in results %}
+    <div class="internship-card">
+
+        <div class="card-top">
+            <span class="tag">{{ it.domain }}</span>
+            <span class="match-score">{{ it.match_percent }}% Match</span>
+        </div>
+
+        <h3>{{ it.title }}</h3>
+        <p class="company">{{ it.company }}</p>
+
+        <div class="job-meta">
+            <span>📍 {{ it.location }}</span>
+            <span>💻 {{ it.mode }}</span>
+            <span>⏳ {{ it.duration_months }} months</span>
+            <span>💰 ₹{{ it.stipend }}</span>
+            <span>📅 Apply by: {{ it.deadline or '2026-12-31' }}</span>
+            <span>🪑 {{ it.seats_left if it.seats_left is not none else 5 }} seats left</span>
+        </div>
+
+        <p class="muted">
+            {% if it.missing_skills %}
+                Skills to improve: {{ it.missing_skills|join(', ') }}
+            {% else %}
+                Your skills match this opportunity well.
+            {% endif %}
+        </p>
+
+        <a href="{{ url_for('detail', iid=it.id) }}" class="btn btn-primary full-width">
+            View Details
+        </a>
+
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="empty-state">
+    <div class="feature-icon">🔎</div>
+    <h3>No matching internships found</h3>
+    <p>Try changing your filters or updating your profile skills.</p>
+    <a href="{{ url_for('profile') }}" class="btn btn-primary">Update Profile</a>
+</div>
+{% endif %}
+
+{% endblock %}
