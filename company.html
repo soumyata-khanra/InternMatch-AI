@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Company Recruiter Portal | InternMatch AI{% endblock %}
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">RECRUITER & EMPLOYER PORTAL</span>
+    <h1>Company Portal</h1>
+    <p>Post internship openings, define required skills, and view matched student talent pools.</p>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card"><span>Posted Internships</span><strong>{{ jobs|length }}</strong></div>
+    <div class="stat-card"><span>Available Student Pool</span><strong>{{ total_students }}</strong></div>
+    <div class="stat-card"><span>Matching Engine</span><strong>AI Active</strong></div>
+</div>
+
+<div class="content-card">
+    <h2>Company Responsibilities & Visibility</h2>
+    <div class="detail-grid">
+        <div>
+            <strong>What Companies See</strong>
+            <p>Number of eligible students matching ≥40% of your role requirements, plus saved and applied interest counts.</p>
+        </div>
+        <div>
+            <strong>Role Publishing</strong>
+            <p>Specify exact technical skills, eligible branches, academic year, duration, work mode, and monthly stipend.</p>
+        </div>
+        <div>
+            <strong>Talent Pipeline</strong>
+            <p>Evaluate candidate demand across posted internships and refine skill requirements to reach more students.</p>
+        </div>
+    </div>
+</div>
+
+<div class="content-card">
+    <h2>Post a New Internship</h2>
+    <form method="POST" action="{{ url_for('admin_add') }}">
+        <input type="hidden" name="next" value="{{ url_for('company') }}">
+        <label>Internship Title</label>
+        <input type="text" name="title" required placeholder="Example: Backend Python Intern">
+        <label>Company Name</label>
+        <input type="text" name="company" value="{{ user.name }}" required>
+        <div class="form-grid">
+            <div>
+                <label>Domain</label>
+                <select name="domain">
+                    {% for d in domains %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Work Mode</label>
+                <select name="mode"><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+            </div>
+        </div>
+        <div class="form-grid">
+            <div><label>Location</label><input type="text" name="location" placeholder="Kolkata or India"></div>
+            <div><label>Monthly Stipend (₹)</label><input type="number" name="stipend" value="10000" min="0"></div>
+        </div>
+        <div class="form-grid">
+            <div><label>Duration (months)</label><input type="number" name="duration" value="2" min="1"></div>
+            <div><label>Eligible Branches</label><input type="text" name="branches" value="ALL" placeholder="ALL or CSE,IT"></div>
+        </div>
+        <label>Required Skills (comma separated)</label>
+        <textarea name="skills" rows="2" required placeholder="Python, Flask, SQL, Git"></textarea>
+        <label>Role Description</label>
+        <textarea name="description" rows="3"></textarea>
+        <button type="submit" class="btn btn-primary">Publish Internship</button>
+    </form>
+</div>
+
+<div class="content-card">
+    <h2>Internship Listings & Candidate Pipeline</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Company</th>
+                    <th>Stipend</th>
+                    <th>Eligible Matches (≥40%)</th>
+                    <th>Saved</th>
+                    <th>Applied</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for j in jobs %}
+                <tr>
+                    <td>{{ j.title }}</td>
+                    <td>{{ j.company }}</td>
+                    <td>₹{{ j.stipend }}/mo</td>
+                    <td>{{ j.eligible_matches }} students</td>
+                    <td>{{ j.saved_count }}</td>
+                    <td>{{ j.applied_count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

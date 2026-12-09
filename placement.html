@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Placement Cell Portal | InternMatch AI{% endblock %}
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">TRAINING & PLACEMENT OFFICE</span>
+    <h1>Placement Cell Portal</h1>
+    <p>Coordinate campus internship drives, monitor student readiness, and identify batch skill gaps.</p>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card"><span>Active Campus Drives</span><strong>{{ total }}</strong></div>
+    <div class="stat-card"><span>Registered Students</span><strong>{{ rows|length }}</strong></div>
+    <div class="stat-card"><span>Applications / Saved</span><strong>{{ applied }} / {{ saved_cnt }}</strong></div>
+</div>
+
+<div class="content-card">
+    <h2>Placement Cell Responsibilities & Visibility</h2>
+    <div class="detail-grid">
+        <div>
+            <strong>What Placement Cell Sees</strong>
+            <p>Student eligibility by branch and year, skill readiness scores, top matched roles, and batch-wide skill gaps.</p>
+        </div>
+        <div>
+            <strong>Drive Coordination</strong>
+            <p>Verify recruiter requirements, review student interest levels, and align training workshops with missing skills.</p>
+        </div>
+        <div>
+            <strong>Batch Readiness</strong>
+            <p>Track which students need upskilling before upcoming recruiter shortlists.</p>
+        </div>
+    </div>
+</div>
+
+<div class="content-card">
+    <h2>Batch Skill Gap Trends</h2>
+    {% if trends %}
+        {% for skill, count in trends %}
+            <div class="trend-row">
+                <strong>{{ skill }}</strong>
+                <div class="trend-track"><div class="trend-fill" style="width: {{ (count / peak * 100)|round }}%"></div></div>
+                <span>{{ count }}</span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">No skill gap data available yet.</p>
+    {% endif %}
+</div>
+
+<div class="content-card">
+    <h2>Student Eligibility & Readiness Overview</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Branch</th>
+                    <th>Year</th>
+                    <th>Skills Count</th>
+                    <th>Top Match</th>
+                    <th>Best-Fit Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>{{ r.name }}</td>
+                    <td>{{ r.branch }}</td>
+                    <td>Year {{ r.year }}</td>
+                    <td>{{ r.skills }}</td>
+                    <td>{{ r.top }}%</td>
+                    <td>{{ r.title }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
